@@ -1,26 +1,1165 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calum Graham | Engineer & Consultant</title>
-    <meta name="description" content="Calum Graham — Engineering Physics graduate and Operations Consultant in Toronto, turning complex industrial processes into measurable operational impact." />
-    <link rel="icon" type="image/png" href="/icon.png" />
-    <link rel="canonical" href="https://cal-graham.github.io/cal-graham/" />
+<html lang="en" data-end="white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calum Graham | Engineer &amp; Consultant</title>
+<meta name="description" content="Calum Graham: a consultant from Canada with a background in engineering and science, based in Toronto. Projects, experience and photography.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="canonical" href="https://cal-graham.github.io/cal-graham/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calum Graham | Engineer &amp; Consultant">
+<meta property="og:description" content="Calum Graham: a consultant from Canada with a background in engineering and science, based in Toronto. Projects, experience and photography.">
+<meta property="og:url" content="https://cal-graham.github.io/cal-graham/">
+<meta property="og:image" content="https://cal-graham.github.io/cal-graham/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, exact, a little poetic; an engineer who photographs.
+   IDEA: the page is a long exposure. Scrolling keeps the shutter open and the sky turns.
+   PICTURE: Cal's own PEI star-trail photo, re-projected so the stars rotate on their true paths.
+   COLOUR and TYPE: only the photo's colours (olive night, starlight, skyglow), then white or night ink. Newsreader, one family.
+   LAYOUT: the name stands on the horizon; afterwards two axes, a hanging left column and a 62ch text column. */
+:root{
+  --night:#1d1f1b; --star:#ecebe4; --white:#ffffff; --olive:#5b5e56; --dawn:#f1c9a5;
+  --page:var(--white); --text:var(--night); --mute:var(--olive);
+  --gut:max(6vw,20px); --lit:0;
+  color-scheme:light;
+}
+:root[data-end=black]{--page:var(--night); --text:var(--star); --mute:#a3a69b; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--text);font:400 18px/1.62 Newsreader,Georgia,serif;font-optical-sizing:auto;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Calum Graham | Engineer & Consultant" />
-    <meta property="og:description" content="Engineering Physics graduate and Operations Consultant in Toronto, turning complex industrial processes into measurable operational impact." />
-    <meta property="og:url" content="https://cal-graham.github.io/cal-graham/" />
-    <meta property="og:image" content="https://cal-graham.github.io/cal-graham/icon.png" />
-    <meta name="twitter:card" content="summary" />
+/* stage */
+.scrolly{position:relative;height:340vh}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#2b2b25;color:var(--star)}
+.stage canvas,.stage .fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{object-fit:cover;object-position:54% 20%;opacity:var(--fbo,1)}
+.hud{position:absolute;inset:0}
+.bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+.name{position:absolute;left:var(--gut);top:0;margin:0;font-weight:300;font-size:clamp(46px,7.4vw,108px);line-height:1;letter-spacing:-.012em;font-variation-settings:"opsz" 72;text-shadow:0 0 24px rgba(20,20,16,.38)}
+.role,.caption{position:absolute;top:calc(var(--hY) + 16px);margin:0;font-size:17px;line-height:1.4}
+.role{left:var(--gut);max-width:22ch}
+.caption{right:var(--gut);display:flex;align-items:center;gap:6px;margin-top:2px;font-size:14px;font-style:italic;color:#c9c7bd;white-space:nowrap}
+.caption .pin{width:14px;height:14px;flex:none;opacity:.85}
+.lead{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(var(--H) - var(--hY) + 4px);margin:0;max-width:25ch;font-weight:350;font-size:clamp(32px,4vw,54px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance;color:var(--text);font-variation-settings:"opsz" 60;opacity:0}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gut);font-size:16px;color:color-mix(in oklab,var(--star),var(--night) calc(var(--lit)*100%));transition:background-color .3s}
+.nav.solid{background:color-mix(in srgb,var(--page) 94%,transparent);color:var(--text)}
+.nav .home{text-decoration:none;opacity:var(--homeo,0);white-space:nowrap}
+.nav ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 22px;margin:0;padding:0;list-style:none}
+.nav a{display:inline-block;padding:8px 0;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+
+/* page */
+.band{padding:clamp(32px,4.5vw,64px) var(--gut)}
+.grid{max-width:1180px;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,62ch);column-gap:clamp(24px,5vw,72px)}
+.grid>.side{grid-column:1}.grid>.main{grid-column:2}
+.links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:1.8em;font-size:17px}
+.links span{color:var(--mute)}
+h2{margin:0;font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1;font-variation-settings:"opsz" 48}
+.jobs{list-style:none;margin:0;padding:0;grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:clamp(28px,4vw,44px);margin-top:clamp(24px,3vw,40px)}
+.jobs li{display:contents}
+.when{font-variant-numeric:tabular-nums lining-nums;color:var(--mute);font-size:17px;padding-top:.3em;white-space:nowrap}
+.job h3{margin:0;font-weight:500;font-size:22px;line-height:1.25}
+.job .where{margin:.15em 0 .6em;color:var(--mute);font-size:17px}
+.job p,.job ul{margin:0}
+.job ul{padding-left:1.1em}
+.job li::marker{color:var(--mute)}
+.job ul li{display:list-item;margin:.3em 0}
+.job p+ul{margin-top:.35em}
+.job .sub{margin-top:.9em}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:28px var(--gut) 96px;font-size:15px;color:var(--mute)}
+
+/* about: one continuous line that becomes the photograph */
+.aboutwrap{position:relative;height:265vh}
+.aboutband{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:64px var(--gut) 12px 0;overflow:hidden}
+.sketch{position:relative;margin:0;height:min(calc(100vh - 92px),1000px);aspect-ratio:2/3}
+.sketch>svg{position:relative;z-index:1;display:block;width:100%;height:100%;color:var(--text);overflow:visible}
+/* the lake carries on past the photo: its own colours, sampled from the right edge, fading out into the page */
+.bleed{position:absolute;z-index:0;left:35%;bottom:0;width:155%;height:46%;pointer-events:none;opacity:calc(var(--bo,0) * var(--bmax,1));
+  background:linear-gradient(to bottom,#cfd1d6 0%,#bac5d1 22%,#a9b8c7 38%,#91a2b6 55%,#7b90a3 68%,#617889 80%,#475e6e 91%,#3a4d5a 100%);
+  -webkit-mask-image:radial-gradient(115% 135% at 0% 100%,#000 32%,rgba(0,0,0,.55) 55%,transparent 78%);
+  mask-image:radial-gradient(115% 135% at 0% 100%,#000 32%,rgba(0,0,0,.55) 55%,transparent 78%)}
+:root[data-end=black] .bleed{--bmax:.6}
+.pincap{position:absolute;z-index:2;left:20px;bottom:18px;display:flex;align-items:center;gap:6px;margin:0;color:#fff;font-size:14px;font-style:italic;text-shadow:0 1px 8px rgba(0,0,0,.55);opacity:0}
+.pincap .pin{width:14px;height:14px;flex:none}
+.abouttext{max-width:62ch}
+.abouttext h2{margin-bottom:.7em}
+.abouttext p{margin:0 0 1.1em}
+@media (max-width:760px){
+  .aboutwrap{height:auto}
+  .aboutband{position:static;height:auto;grid-template-columns:minmax(0,1fr);padding:clamp(32px,4.5vw,64px) 0;overflow:visible}
+  .sketch{height:auto;width:100%}
+  .pincap{left:var(--gut);bottom:6px;color:var(--mute);text-shadow:none}
+  .bleed{display:none}
+  .abouttext{padding:0 var(--gut)}
+}
+/* experience: text on the left, a second line drawing pinned on the right */
+.exprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);padding:0 0 clamp(56px,9vh,110px) var(--gut)}
+#expA>.exptext{padding-bottom:0}
+.exptext .jobs>li:last-child{margin-bottom:0}
+.exprow-b{position:relative;height:225vh}
+.expband{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:64px var(--gut) 12px 0;overflow:hidden}
+.expband .exptext{padding:0;align-self:center}
+.sketch-wide{height:auto;aspect-ratio:3/2;width:min(56vw,calc((100vh - 92px) * 1.5))}
+.exptext{align-self:start;max-width:64ch;padding:clamp(48px,9vh,110px) 0 clamp(64px,12vh,140px)}
+.exptext h2{margin-bottom:clamp(20px,3vw,36px)}
+.exptext .jobs{display:block;margin:0}
+.exptext .jobs>li{display:block;margin:0 0 clamp(28px,4vw,44px)}
+.exptext .when{padding:0;margin-bottom:4px}
+.sketch-r{position:sticky;top:64px;align-self:start;height:min(calc(100vh - 76px),1000px)}
+.sketch-r .pincap{left:auto;right:20px}
+.pincap[hidden]{display:none}
+@media (max-width:760px){
+  .exprow{grid-template-columns:minmax(0,1fr);min-height:0;padding-left:0}
+  .exprow-b{height:auto}
+  .expband{position:static;height:auto;grid-template-columns:minmax(0,1fr);padding:0;overflow:visible}
+  .sketch-wide{width:100%}
+  .expband .exptext{padding:clamp(24px,4vw,40px) var(--gut) clamp(40px,6vw,64px)}
+  .sketch-r{position:relative;top:0;order:-1;height:auto;width:100%}
+  .sketch-r .pincap{left:var(--gut);right:auto}
+  .exptext{padding:clamp(24px,4vw,40px) var(--gut) clamp(40px,6vw,64px)}
+}
+/* projects: shared */
+#projects .grid{margin-bottom:clamp(20px,3vw,36px)}
+.pview{max-width:1180px}
+.pcard h3{margin:0;font-weight:500;font-size:24px;line-height:1.2}
+.pcard .where{margin:.2em 0 .7em;color:var(--mute);font-size:16px}
+.pcard p{margin:0 0 .8em;max-width:62ch}
+.pcard .tools{color:var(--mute);font-size:16px}
+.pcard figure{margin:0 0 18px}
+.pcard figure img{display:block;max-width:100%;max-height:300px;width:auto;height:auto}
+/* view 1: star chart (rings = where it was made, sectors = discipline) */
+.chartwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.chartcol{min-width:0}
+.chart{position:relative;aspect-ratio:1;width:100%;max-width:620px;margin:0 auto}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart .ring{fill:none;stroke:var(--text);stroke-opacity:.2;stroke-width:1.3}
+.chart .spoke{stroke:var(--text);stroke-opacity:.1;stroke-width:1.3}
+.chart .link{stroke:var(--text);stroke-opacity:.38;stroke-width:1.3}
+.chart .ring.outer{stroke-opacity:.28}
+.chart .tick{stroke:var(--text);stroke-opacity:.35;stroke-width:1.5}
+.chart .tick.on{stroke-opacity:1;stroke-width:2.4}
+.tag{position:absolute;padding:4px;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;font-style:italic;line-height:1.1;white-space:nowrap;cursor:pointer;transition:opacity .25s,color .25s}
+.tag.r{transform:translate(-4px,-50%)}.tag.l{transform:translate(calc(-100% + 4px),-50%)}
+.tag.t{transform:translate(-50%,calc(-100% + 4px))}.tag.b{transform:translate(-50%,-4px)}
+.tag.on,.tag[aria-pressed=true]{color:var(--text)}
+.tag[aria-pressed=true]{font-weight:500}
+.chart.sel .tag:not(.on){--dim:.55}
+.uses{list-style:none;margin:6px 0 0;padding:0}
+.uses li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--text) 15%,transparent)}
+.uses button{padding:0;border:0;background:none;color:var(--text);font:inherit;font-size:19px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.uses span{color:var(--mute);font-size:15px}
+.taglist{display:none}
+.chart .pole{stroke:var(--mute);stroke-width:1.3}
+.star{--o:11px;position:absolute;display:flex;align-items:center;gap:7px;padding:6px;border:0;background:none;color:var(--text);font:inherit;font-size:15px;line-height:1.1;white-space:nowrap;cursor:pointer;transition:opacity .25s}
+.star.feat{--o:12.5px}
+/* star-chart symbols, one per discipline; bigger symbols for the projects to see first */
+.dot{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.feat .dot{width:13px;height:13px}
+.sym-software .dot{background:currentColor}
+.sym-electronics .dot{box-shadow:inset 0 0 0 1.7px currentColor}
+.sym-fab .dot::before,.sym-fab .dot::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sym-fab .dot::before{width:100%;height:1.8px}.sym-fab .dot::after{width:1.8px;height:100%}
+.sym-science .dot::before{content:"";position:absolute;inset:1.6px;background:currentColor;transform:rotate(45deg)}
+.star.r{transform:translate(calc(-1*var(--o)),-50%)}
+.star.l{flex-direction:row-reverse;transform:translate(calc(-100% + var(--o)),-50%)}
+.star.t{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + var(--o)))}
+.star.b{flex-direction:column;transform:translate(-50%,calc(-1*var(--o)))}
+.star[aria-pressed=true] .dot{outline:1.5px solid currentColor;outline-offset:4px}
+.star[aria-pressed=true] .lbl{font-weight:500}
+.chart.sel .star:not(.rel){--dim:.38}
+.star,.tag{opacity:calc(var(--in,1) * var(--dim,1))}
+.star .lbl{opacity:var(--lb,1)}
+/* draw-in: a hand sweeps round the pole, drawing the chart behind it; stars and skills appear as it passes */
+.chart.drawing svg{-webkit-mask-image:conic-gradient(from 0deg at 50% 50%,#000 calc(var(--sw,0) * 1deg),transparent calc(var(--sw,0) * 1deg + 10deg));mask-image:conic-gradient(from 0deg at 50% 50%,#000 calc(var(--sw,0) * 1deg),transparent calc(var(--sw,0) * 1deg + 10deg))}
+.chart.drawing .star,.chart.drawing .tag{transition:none}
+.chart.drawing .star .dot{transform:scale(var(--in,1))}
+.chart.measure .star .dot{transform:none!important}
+.chart.drawing .link{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--lk,0))}
+.chart .hand{stroke:var(--text);stroke-opacity:.55;stroke-width:1.3}
+.drawing-wait{opacity:.45;transition:opacity .4s}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:16px 0 0;color:var(--mute);font-size:15px}
+.legend .key{display:inline-flex;align-items:center;gap:7px}.legend .dot{color:var(--text)}
+.legend .rings{flex-basis:100%;text-align:center}
+.chartlist{display:none}
+/* view 2: contact sheet + loupe */
+.sheet{background:#1b1813;padding:clamp(8px,1.6vw,16px);color:#cfbd8e}
+.frames{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))}
+.frames li{position:relative;padding:22px 12px 30px}
+.frames li::before,.frames li::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 6px,#060504 6px 14px,transparent 14px 20px)}
+.frames li::before{top:6px}.frames li::after{bottom:5px}
+.frames .num{position:absolute;left:10px;bottom:13px;font-size:13px;line-height:1;font-variant-numeric:tabular-nums}
+.frame{position:relative;display:block;width:100%;aspect-ratio:3/2;padding:0;border:0;background:#000;cursor:pointer}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame[aria-pressed=true]{outline:2px solid #e9dcae;outline-offset:3px}
+.circled{position:absolute;left:-9px;top:-8px;width:calc(100% + 18px);height:calc(100% + 16px);pointer-events:none;overflow:visible}
+.frames .blank .frame{background:#0d0c0a;cursor:default}
+.circled path{fill:none;stroke:#e5533b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.loupebox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(24px,4vw,44px)}
+.loupe{width:clamp(220px,26vw,320px);aspect-ratio:1;border-radius:50%;background:#111 50% 50%/170% no-repeat;border:12px solid #25221d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 18px 40px rgba(0,0,0,.25);cursor:crosshair}
+.sheetnote{margin:10px 0 0;color:var(--mute);font-size:15px}
+/* view 3: index with a circular aperture */
+.index{list-style:none;margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,var(--text) 18%,transparent)}
+.index>li{border-top:1px solid color-mix(in srgb,var(--text) 18%,transparent)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 24px;width:100%;padding:16px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row .t{font-size:clamp(22px,2.6vw,32px);line-height:1.15;font-variation-settings:"opsz" 40}
+.row .m{color:var(--mute);font-size:16px;text-align:right}
+.row[aria-expanded=true] .t{font-weight:500}
+.more{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:4px 0 28px;align-items:start}
+.more[hidden]{display:none}
+.more .circ{width:clamp(120px,14vw,180px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;background:color-mix(in srgb,var(--text) 8%,transparent)}
+.more p{margin:0 0 .8em;max-width:62ch}
+.more .tools{color:var(--mute);font-size:16px}
+.aperture{position:fixed;left:0;top:0;z-index:4;width:220px;height:220px;border-radius:50%;pointer-events:none;background:#111 center/cover no-repeat;clip-path:circle(0% at 50% 50%);transition:clip-path .35s cubic-bezier(.2,.7,.2,1)}
+.aperture.on{clip-path:circle(50% at 50% 50%)}
+@media (hover:none),(pointer:coarse){.aperture{display:none}}
+/* other sections */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.skills h3{margin:0 0 .3em;font-weight:500;font-size:19px}
+.skills p{margin:0}
+.contact .big{display:inline-block;font-size:clamp(30px,4.6vw,60px);line-height:1.1;font-variation-settings:"opsz" 60;text-underline-offset:.14em;overflow-wrap:anywhere}
+@media (max-width:760px){
+  .chartwrap,.loupebox{grid-template-columns:minmax(0,1fr)}
+  .star .lbl,.tag{font-size:0;padding:9px}
+  .taglist{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 20px}
+  .taglist button{min-height:36px;padding:4px 0;border:0;background:none;color:var(--mute);font:inherit;font-size:15px;font-style:italic;cursor:pointer}
+  .taglist button[aria-pressed=true]{color:var(--text);text-decoration:underline;text-underline-offset:.2em}
+  .chartlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;list-style:none;margin:6px 0 20px;padding:0}
+  .chartlist button{width:100%;min-height:40px;padding:6px 0;border:0;background:none;color:var(--text);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+  .chartlist button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.2em}
+  .loupe{margin:0 auto}
+  .skills{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){.frames{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.frames li{padding:20px 7px 28px}.row{grid-template-columns:minmax(0,1fr)}.row .m{text-align:left}.more{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.aperture,.star{transition:none}}
+
+
+@media (max-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid>.side,.grid>.main{grid-column:1}
+  .jobs{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .when{padding-top:22px}
+  .jobs li:first-child .when{padding-top:0}
+  h2{margin-bottom:4px}
+  .caption{display:none}
+  .nav{font-size:15px}.nav ul{gap:2px 16px}
+}
+@media (max-width:520px){.nav .home{display:none}.nav{justify-content:flex-end}}
+@media (prefers-reduced-motion:reduce){.scrolly{height:auto}.stage{position:relative}.aboutwrap{height:auto}.aboutband{position:static;height:auto}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="home" href="#top">Calum Graham</a>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="https://decisive-mapper-306615.web.app/">Photographs</a></li>
+    <li><a href="cal-graham.pdf">Résumé</a></li>
+  </ul>
+</nav>
+
+<div class="scrolly" id="top">
+  <div class="stage" id="stage">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="hud">
+      <h1 class="name" id="name">Calum Graham<span class="bl" aria-hidden="true"></span></h1>
+      <p class="role" id="role">Engineer and Consultant</p>
+      <p class="caption" id="caption"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s6.5-5.8 6.5-11.2a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11.2 6.5 11.2z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.3" r="2.4" fill="currentColor"/></svg>Star trails, looking north from Prince Edward Island</p>
+      <p class="lead" id="lead">I'm a consultant with a passion for exploring how new technologies can solve problems.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="band" id="projects" aria-labelledby="projH">
+    <div class="grid"><h2 class="side" id="projH">Projects</h2></div>
+    <div class="pview" id="pview"></div>
+  </section>
+
+  <section class="aboutwrap" id="about" aria-labelledby="aboutH"><div class="aboutband">
+    <figure class="sketch" id="sketch">
+      <div class="bleed" id="bleed" aria-hidden="true"></div>
+      <svg viewBox="0 0 600 900" aria-hidden="true">
+        <defs>
+          <path id="geo" d=""/>
+          <linearGradient id="fadeG" x1="0" y1="0" x2="1" y2="0"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="mFade" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="900"><rect width="600" height="900" fill="url(#fadeG)"/><image href="img/canoe-fg.png" width="600" height="900" preserveAspectRatio="none"/></mask>
+          <mask id="mReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="900">
+            <use id="rvUse" href="#geo" fill="none" stroke="#fff" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect id="rvAll" width="600" height="900" fill="#fff" opacity="0"/>
+          </mask>
+        </defs>
+        <g mask="url(#mFade)">
+          <image href="img/canoe.jpg" width="600" height="900" preserveAspectRatio="xMidYMid slice" mask="url(#mReveal)"/>
+          <use id="lnUse" href="#geo" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <figcaption class="pincap" id="skcap"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s6.5-5.8 6.5-11.2a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11.2 6.5 11.2z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.3" r="2.4" fill="currentColor"/></svg>Algonquin Park, Ontario</figcaption>
+    </figure>
+    <div class="abouttext" id="aboutMain">
+      <h2 id="aboutH">About</h2>
+      <p>I'm Cal, a consultant from Canada with a background in engineering and science.</p>
+      <p>Currently I am based in Toronto, but have led teams across Europe and North America. My work has been to find hidden inefficiencies in physical processes, connect them to financial impact, and drive the resulting improvement projects. I am at my best when I get to combine this with my interest in new technologies and sustainable outcomes.</p>
+      <p>When I'm not running discovery or projects you'll find me tinkering with tech, travelling and taking photos, or out in nature camping and climbing.</p>
+    </div>
+  </div>
+  </section>
+
+  <section class="expwrap" id="experience" aria-labelledby="expH">
+    <div class="exprow" id="expA">
+      <div class="exptext">
+        <h2 id="expH">Experience</h2>
+        <ul class="jobs">
+        <li>
+          <div class="when">Sep 2023 to now</div>
+          <div class="job">
+            <h3>Stroud International</h3>
+            <p class="where">Senior Associate Consultant since Jun 2024, Associate Consultant before that. Client work across the EU, UK and North America.</p>
+            <p>Led consultants and client improvement teams to solve high-value manufacturing, operations and capital project challenges:</p>
+            <ul>
+              <li>Built a roadmap to scale operations with 2.5x organic revenue growth over 5 years, addressing operational challenges and saving $1.8M/yr in improved efficiencies.</li>
+              <li>Restructured a client's improvement portfolio to more than double its original value, including €5M in waste reductions that correspond to 300 tonnes of CO₂e.</li>
+              <li>Identified $8.2M of raw material waste within a commercial food packer.</li>
+              <li>Identified the drivers of a 10% OTIF loss for a commercial food manufacturer, trialled and validated solutions, and scaled the improved process across the organization.</li>
+              <li>Pinpointed a previously unknown phenomenon in a decades-old process causing 10% of waste at a highly regulated medical manufacturing site.</li>
+            </ul>
+            <p class="sub">Internally, led the global IT team:</p>
+            <ul>
+              <li>Created a cloud training pipeline (PatchCore) for anomaly detection in industrial settings, enabling improvement teams to target low-frequency downtime events.</li>
+              <li>Deployed AI-based research tools (an agentic pipeline and a RAG interface) to support business development through network mapping, lead selection and outreach generation.</li>
+              <li>Standardized financial reporting, cybersecurity and cloud services.</li>
+            </ul>
+          </div>
+        </li>
+        </ul>
+      </div>
+    <figure class="sketch sketch-r" id="psketch">
+      <svg viewBox="0 0 600 900" aria-hidden="true">
+        <defs>
+          <path id="pgeo" d=""/>
+          <linearGradient id="pfadeG" x1="1" y1="0" x2="0" y2="0"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="pmFade" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="900"><rect width="600" height="900" fill="url(#pfadeG)"/><image href="img/plane-fg.png" width="600" height="900" preserveAspectRatio="none"/></mask>
+          <mask id="pmReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="900">
+            <use id="prvUse" href="#pgeo" fill="none" stroke="#fff" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect id="prvAll" width="600" height="900" fill="#fff" opacity="0"/>
+          </mask>
+        </defs>
+        <g mask="url(#pmFade)">
+          <image href="img/plane.jpg" width="600" height="900" preserveAspectRatio="xMidYMid slice" mask="url(#pmReveal)"/>
+          <use id="plnUse" href="#pgeo" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <figcaption class="pincap" id="pcap"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s6.5-5.8 6.5-11.2a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11.2 6.5 11.2z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.3" r="2.4" fill="currentColor"/></svg><span id="pcapText">Faro Airport, Portugal</span></figcaption>
+    </figure>
+    </div>
+    <div class="exprow-b" id="expB">
+      <div class="expband">
+      <figure class="sketch sketch-wide" id="fsketch">
+        <svg viewBox="0 0 900 600" aria-hidden="true">
+          <defs>
+            <path id="fgeo" d=""/>
+            <linearGradient id="ffadeG" x1="0" y1="0" x2="1" y2="0"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <mask id="fmFade" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="600"><rect width="900" height="600" fill="url(#ffadeG)"/><image href="img/forest-fg.png" width="900" height="600" preserveAspectRatio="none"/></mask>
+            <mask id="fmReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="600">
+              <use id="frvUse" href="#fgeo" fill="none" stroke="#fff" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect id="frvAll" width="900" height="600" fill="#fff" opacity="0"/>
+            </mask>
+          </defs>
+          <g mask="url(#fmFade)">
+            <image href="img/forest.jpg" width="900" height="600" preserveAspectRatio="xMidYMid slice" mask="url(#fmReveal)"/>
+            <use id="flnUse" href="#fgeo" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <figcaption class="pincap" id="fcap"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s6.5-5.8 6.5-11.2a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11.2 6.5 11.2z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.3" r="2.4" fill="currentColor"/></svg><span id="fcapText">Kumano Kodo, Japan</span></figcaption>
+      </figure>
+        <div class="exptext">
+          <ul class="jobs">
+        <li>
+          <div class="when">May 2021 to Aug 2022</div>
+          <div class="job">
+            <h3>Optical Engineer, VIAVI Solutions</h3>
+            <p class="where">Internship, Ottawa</p>
+            <p>Analyzed, developed and quantified optical technologies to address client needs:</p>
+            <ul>
+              <li>Led weekly meetings triaging customer requirements and development goals to maintain and grow a $10M project.</li>
+              <li>Boosted productivity by up to 5% by developing and deploying a cloud-based logistics app.</li>
+              <li>Assessed the potential of cutting-edge optical products, advising the development team on the findings.</li>
+            </ul>
+          </div>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band" id="education" aria-labelledby="eduH" style="padding-bottom:clamp(64px,10vw,140px)">
+    <div class="grid">
+      <h2 class="side" id="eduH">Education</h2>
+      <ul class="jobs">
+        <li>
+          <div class="when side">2018 to 2023</div>
+          <div class="job main">
+            <h3>B.A.Sc. Engineering Physics, Queen's University</h3>
+            <p class="where">Electrical specialization</p>
+            <p>3.9 cumulative GPA and the Dean's List, with the Applied Science Class of '68 Scholarship and the Victor Alfred Betts Scholarship. Co-author of <i>Design of a Simulator for Testing Satellite Attitude Determination and Control</i>.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+
+<script>
+{
+/* ---- photo geometry, fitted from the trails themselves ----
+   Pinhole camera, principal point at frame centre. Focal length and celestial pole were
+   least-squares fitted to the orientation of ~40k trail pixels; horizon measured directly.
+   Units: image widths. Fit implies ~21 mm on a 42 MP full-frame body; pole altitude 45.5°. */
+const IMG = {a: 1601/2400};
+const CAM = {f: 0.58913, pole: [0.53985, 0.15553], hor: [0.89157, 0.013593]};
+const PHI_MAX = 60;               // degrees the sky turns over the whole scroll
+
+const root = document.documentElement;
+const stage = document.getElementById('stage');
+const scrolly = document.querySelector('.scrolly');
+const cv = document.getElementById('sky');
+const $ = id => document.getElementById(id);
+const nameEl = $('name'), roleEl = $('role'), capEl = $('caption'), leadEl = $('lead');
+const nav = document.querySelector('.nav');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const ray = (u, v) => norm([u - .5, (v - .5) * IMG.a, CAM.f]);
+const proj = q => [.5 + CAM.f*q[0]/q[2], (.5*IMG.a + CAM.f*q[1]/q[2]) / IMG.a];
+const horY = u => CAM.hor[0] + CAM.hor[1]*u;
+
+const P = ray(CAM.pole[0], CAM.pole[1]);
+const E1 = norm(cross([0, -1, 0], P));
+const E2 = cross(P, E1);              // (E1,E2,P) right-handed: +h is clockwise on screen
+
+const MODES = {dawn: 0, fade: 1, burn: 2, negative: 3, lookdown: 4, unroll: 5, spin: 6};
+const WHITE = {dawn: 1, burn: 1, negative: 1};
+let state = {trans: 'burn', motion: 'stack', proj: 'chart'};   // the chosen versions: burn out, stacking trails, star chart
+let target = 0, p = 0, phiPrev = 0, ext = 0, stars = 0, starsT0 = 0, lastT = 0, raf = 0;
+let L = {};                           // layout
+let gl = null, prog = null, U = {}, ready = false;
+
+/* ---- layout: horizon sits a fixed share up the screen, pole stays in view ---- */
+function layout() {
+  const W = stage.clientWidth, H = stage.clientHeight, r = W / H;
+  const sea = r > 1 ? .17 : .25;
+  const hY = H * (1 - sea);
+  const hp = horY(CAM.pole[0]);
+  // always cover the full width (on wide, short windows the pole simply sits above the screen)
+  // and keep the photo's top edge above the screen
+  const hImg = Math.max(W * IMG.a, hY / (hp - .075));
+  const wImg = hImg / IMG.a, y0 = hY - hp * hImg;
+  let x0 = W / 2 - CAM.pole[0] * wImg;
+  x0 = wImg >= W ? Math.min(0, Math.max(W - wImg, x0)) : (W - wImg) / 2;
+  L = {W, H, hY, x0, y0, wImg, hImg};
+  stage.style.setProperty('--hY', hY + 'px');
+  stage.style.setProperty('--H', H + 'px');
+  const bl = nameEl.querySelector('.bl');
+  nameEl.style.top = (hY - bl.offsetTop - bl.offsetHeight) + 'px';
+  if (gl) {
+    const dpr = Math.min(devicePixelRatio || 1, W < 700 ? 1.6 : 1.5);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    L.dpr = dpr;
+  }
+}
+
+/* ---- for each distance from the pole, which arc of the circle lies inside the photo ---- */
+function arcTable(N = 256, NH = 1024) {
+  let rhoMax = 0;
+  for (let j = 0; j <= 50; j++) for (let i = 0; i <= 80; i++) {
+    const u = i / 80, v = j / 50 * horY(u);
+    rhoMax = Math.max(rhoMax, Math.acos(Math.min(1, dot(ray(u, v), P))));
+  }
+  rhoMax *= 1.6;                      // cover the screen beyond the frame on wide displays
+  const data = new Float32Array(N * 2), ok = new Uint8Array(NH);
+  for (let b = 0; b < N; b++) {
+    const rho = (b + .5) / N * rhoMax, s = Math.sin(rho), c = Math.cos(rho);
+    let any = 0;
+    for (let k = 0; k < NH; k++) {
+      const h = k / NH * 2 * Math.PI - Math.PI, ch = Math.cos(h), sh = Math.sin(h);
+      const q = [0, 1, 2].map(i => c*P[i] + s*(ch*E1[i] + sh*E2[i]));
+      let v = 0;
+      if (q[2] > .05) { const [u, w] = proj(q); v = u > .012 && u < .988 && w > .012 && w < horY(u) - .01 ? 1 : 0; }
+      ok[k] = v; any += v;
+    }
+    let best = 0, bestEnd = 0, run = 0;
+    if (any === NH) { data[2*b] = -Math.PI; data[2*b+1] = 2 * Math.PI; continue; }
+    for (let k = 0; k < 2 * NH; k++) {
+      run = ok[k % NH] ? run + 1 : 0;
+      if (run > best) { best = Math.min(run, NH); bestEnd = k; }
+    }
+    data[2*b] = ((bestEnd - best + 1) % NH) / NH * 2 * Math.PI - Math.PI;
+    data[2*b+1] = best / NH * 2 * Math.PI;
+  }
+  return {data, N, rhoMax};
+}
+
+const VS = `#version 300 es
+in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+const FS = `#version 300 es
+precision highp float;
+uniform sampler2D uTrails, uSky; uniform highp sampler2D uArcs;
+uniform vec2 uRes, uHor, uPoleS; uniform vec4 uRect, uRect0; uniform vec3 uP, uE1, uE2;
+uniform float uF, uA, uPhi, uExt, uRhoMax, uStars, uT, uFade, uInk, uFill, uClip, uTilt, uGain, uSweep, uU, uShift;
+uniform int uTaps, uBins, uMode;
+uniform vec3 uCWarm, uCInk;
+out vec4 o;
+vec3 ray(vec2 uv){ return normalize(vec3(uv.x - .5, (uv.y - .5) * uA, uF)); }
+vec2 proj(vec3 q){ return vec2(.5 + uF * q.x / q.z, (.5 * uA + uF * q.y / q.z) / uA); }
+float horAt(vec2 uv){ return uHor.x + uHor.y * uv.x; }
+float valid(vec2 uv){
+  float hy = horAt(uv) - .003;
+  return smoothstep(0., .012, uv.x) * smoothstep(0., .012, 1. - uv.x) * smoothstep(0., .07, uv.y) * smoothstep(0., .006, hy - uv.y);
+}
+vec4 tapAt(float s, float c, float h){
+  vec3 q = c * uP + s * (cos(h) * uE1 + sin(h) * uE2);
+  if (q.z < .05) return vec4(0.);
+  vec2 uv = proj(q);
+  float w = valid(uv);
+  if (uClip > 0.) {                         // spin out: keep only stars that were on screen, so none arrive
+    vec2 sp = uRect0.xy + uv * uRect0.zw; float e = .14 * uRes.y;
+    float on = smoothstep(0., e, sp.x) * smoothstep(0., e, uRes.x - sp.x) * smoothstep(0., e, sp.y);
+    w *= mix(1., on, uClip);
+  }
+  if (w <= 0.) return vec4(0.);
+  return vec4(texture(uTrails, uv).rgb * w, w);
+}
+/* Sky outside the photo: borrow the same declination circle from the far end of the
+   photographed arc, crossfaded over the frame's soft edge. uFill = 0 leaves it empty. */
+vec3 starAt(float s, float c, float h, vec2 arc){
+  vec4 a = tapAt(s, c, h);
+  vec3 ac = a.w > 0. ? a.rgb / a.w : vec3(0.);
+  if (a.w > .999 || arc.y > 6.28 || arc.y < .01) return ac;
+  vec3 fill = vec3(0.);
+  if (uFill > 0.) {
+    vec4 b = tapAt(s, c, h - arc.y), d = tapAt(s, c, h + arc.y);
+    float ws = b.w + d.w;
+    if (ws > .02) fill = (b.rgb + d.rgb) / ws;
+    else { vec4 e = tapAt(s, c, arc.x + mod(h - arc.x, arc.y)); fill = e.w > 0. ? e.rgb / e.w : vec3(0.); }
+  }
+  return mix(fill * uFill, ac, a.w);
+}
+vec3 field(vec2 uv, float hoff){
+  float hy = horAt(uv);
+  if (uv.y >= hy) return vec3(0.);
+  vec3 q = ray(uv);
+  float c = clamp(dot(q, uP), -1., 1.), rho = acos(c), s = sin(rho);
+  float h = atan(dot(q, uE2), dot(q, uE1));
+  int bin = int(clamp(rho / uRhoMax, 0., .9999) * float(uBins));
+  vec2 arc = texelFetch(uArcs, ivec2(bin, 0), 0).rg;
+  return starAt(s, c, h + uPhi + hoff, arc) * smoothstep(0., .004, hy - uv.y);
+}
+/* burn out: new stars join on rings between the photographed ones, each trail growing round
+   its circle, until the rings and their widening lines cover the whole sky */
+float hash(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
+vec3 rings(vec2 uv, float t){
+  vec3 q = ray(uv);
+  float rho = acos(clamp(dot(q, uP), -1., 1.));
+  float h = atan(dot(q, uE2), dot(q, uE1)) + uPhi;          // turns with the sky
+  float ring = 4.2 / (uF * uRect.z);                         // ~4 device px between rings
+  float wid = mix(.16, .62, smoothstep(.45, 1., t));
+  vec3 acc = vec3(0.);
+  for (int l = 0; l < 2; l++) {
+    float x = rho / ring + .5 * float(l), id = floor(x) + 977. * float(l);
+    float fx = abs(fract(x) - .5 - (hash(id + .53) - .5) * .25);   // jitter breaks up moiré
+    float join = hash(id) * .6, b = .45 + .55 * hash(id + .37), tint = hash(id + .71);
+    float len = clamp((t - join) / .36, 0., 1.) * 6.2832;
+    float along = mod(h - hash(id + .13) * 6.2832, 6.2832);
+    float on = len > 6.28 ? 1. : (1. - smoothstep(len - .06, len, along)) * step(.001, len);
+    vec3 c = mix(mix(vec3(.78, .86, 1.), vec3(1., .9, .76), tint) * b, vec3(1.), smoothstep(.55, 1., t));
+    acc = max(acc, c * on * smoothstep(wid, wid * .4, fx));
+  }
+  return acc * smoothstep(0., .004, horAt(uv) - uv.y);
+}
+vec2 tilted(vec2 uv){                       // camera pitched by uTilt radians (+ down, - up)
+  if (uTilt == 0.) return uv;
+  vec3 d = vec3(uv.x - .5, (uv.y - .5) * uA, uF);
+  float cs = cos(uTilt), sn = sin(uTilt);
+  vec3 e = vec3(d.x, d.y * cs + d.z * sn, -d.y * sn + d.z * cs);
+  if (e.z < .02) return vec2(.5, 9.);
+  return proj(e);
+}
+void main(){
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 uv = tilted((px - uRect.xy) / uRect.zw);
+  vec3 sky = texture(uSky, clamp(uv, vec2(.001), vec2(.999))).rgb;
+  float seaPx = step(horAt(uv), uv.y);
+  float outside = max(max(-uv.x, uv.x - 1.), uv.y - 1.);
+  vec3 calm = mix(sky, vec3(.157, .149, .129), max(smoothstep(-.04, .02, outside), smoothstep(0., .7, uTilt)));   // calm sea past the frame
+  sky = mix(sky, calm, seaPx);
+  vec3 st = vec3(0.);
+  if (uStars > 0.) {
+    {
+      vec2 suv = uv; float keep = 1.;
+      if (uMode == 5 && uU > 0.) {          // unroll: each circle straightens about its lowest point
+        vec2 rel = px - uPoleS;
+        float k = 1. / (1. - uU), r2 = dot(rel, rel);
+        float rho = (rel.y * (k - 1.) + sqrt(rel.y * rel.y * (k - 1.) * (k - 1.) + (2. * k - 1.) * r2)) / (2. * k - 1.);
+        float sArc = k * rho * atan(rel.x, rel.y + rho * (k - 1.));
+        float s0 = sArc - sign(sArc) * uShift;          // then slide outwards, off both sides
+        float th = s0 / max(rho, .001);
+        keep = step(0., s0 * sArc) * step(abs(th), 3.14159);
+        suv = (uPoleS + rho * vec2(sin(th), cos(th)) - uRect.xy) / uRect.zw;
+        vec2 raw = (px - uRect.xy) / uRect.zw;
+        keep *= smoothstep(0., 4., uRect.y + horAt(raw) * uRect.w - px.y);
+      }
+      float dh = uTaps > 1 ? uExt / float(uTaps - 1) : 0.;
+      if (keep > 0.) for (int k = 0; k < 24; k++) {
+        if (k >= uTaps) break;
+        st = max(st, field(suv, float(k) * dh));
+      }
+      st *= keep;
+    }
+    st *= uStars;
+  }
+  float y = px.y / uRes.y;
+  vec3 col = sky + st;
+  if (uMode == 0) {                         // dawn
+    float w = .3, fy = 1. + w - uT * (1. + 2. * w);
+    float lit = smoothstep(fy - w, fy + w, y);
+    col = mix(sky + st * (1. - lit), vec3(1.), lit);
+    col = mix(col, uCWarm, 4. * lit * (1. - lit) * .55 * (1. - smoothstep(.7, 1., uT)));
+  } else if (uMode == 2) {                  // burn out: the exposure runs on until it saturates
+    col = sky + max(st * uGain, rings(uv, uT));
+  } else if (uMode == 3) {                  // negative, swept round the pole the way the stars turn
+    vec2 rel = px - uPoleS;
+    float d = mod(atan(-rel.y, rel.x) - 3.14159, 6.28318);
+    float m = 1. - smoothstep(uSweep - .4, uSweep, d);
+    float lum = smoothstep(.05, .55, dot(st, vec3(.3, .55, .15))) * (1. - uFade);
+    col = mix(col, mix(vec3(1.), uCInk, lum), m);
+  } else {                                  // fade, look down, unroll, spin out
+    col = mix(sky, uCInk, uInk) + st * (1. - uFade);
+  }
+  o = vec4(col, 1.);
+}`;
+
+function initGL() {
+  gl = cv.getContext('webgl2', {antialias: false, alpha: false, premultipliedAlpha: false});
+  if (!gl) return false;
+  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  for (const n of ['uTrails','uSky','uArcs','uRes','uRect','uRect0','uPoleS','uP','uE1','uE2','uF','uA','uPhi','uExt','uRhoMax','uStars','uT','uFade','uInk','uFill','uClip','uTilt','uGain','uU','uShift','uSweep','uHor','uTaps','uBins','uMode','uCWarm','uCInk'])
+    U[n] = gl.getUniformLocation(prog, n);
+  // placeholder 1px textures so the first frames draw
+  const px1 = (unit, rgb) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([...rgb, 255])); return t; };
+  px1(0, [0, 0, 0]); px1(1, [43, 43, 37]);
+  const arcs = arcTable();
+  const at = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, at);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG32F, arcs.N, 1, 0, gl.RG, gl.FLOAT, arcs.data);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.uniform1i(U.uTrails, 0); gl.uniform1i(U.uSky, 1); gl.uniform1i(U.uArcs, 2);
+  gl.uniform1f(U.uRhoMax, arcs.rhoMax); gl.uniform1i(U.uBins, arcs.N);
+  gl.uniform3fv(U.uP, P); gl.uniform3fv(U.uE1, E1); gl.uniform3fv(U.uE2, E2);
+  gl.uniform1f(U.uF, CAM.f); gl.uniform1f(U.uA, IMG.a); gl.uniform2fv(U.uHor, CAM.hor);
+  gl.uniform3fv(U.uCWarm, [241/255, 201/255, 165/255]); gl.uniform3fv(U.uCInk, [29/255, 31/255, 27/255]);
+  loadTex('sky.jpg', 1, false, () => kick());
+  loadTex('trails.jpg', 0, true, () => { starsT0 = performance.now(); kick(); });
+  return true;
+}
+function loadTex(src, unit, mip, done) {
+  const im = new Image(); im.decoding = 'async';
+  im.onload = () => {
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, im);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    if (mip) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+    else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    done();
+  };
+  im.src = src;
+}
+function fallback() {
+  const im = new Image(); im.className = 'fallback'; im.alt = ''; im.src = 'photo.jpg';
+  cv.replaceWith(im);
+}
+
+/* ---- scroll → progress ---- */
+function readScroll() {
+  const r = scrolly.getBoundingClientRect(), run = scrolly.offsetHeight - stage.offsetHeight;
+  target = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+  nav.classList.toggle('solid', r.bottom <= nav.offsetHeight);
+}
+function kick() { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } }
+
+function horizonAt(tilt) {             // screen y of the horizon once the camera tips down
+  const u = CAM.pole[0], d = [u - .5, (horY(u) - .5) * IMG.a, CAM.f];
+  const c = Math.cos(tilt), s = Math.sin(tilt);
+  const ny = d[1] * c - d[2] * s, nz = d[1] * s + d[2] * c;
+  return L.y0 + (.5 * IMG.a + CAM.f * ny / nz) / IMG.a * L.hImg;
+}
+
+function frame(t) {
+  raf = 0;
+  const dt = Math.min(.05, (t - lastT) / 1000); lastT = t;
+  p += (target - p) * (1 - Math.exp(-dt * 9));
+  if (window.__snap) p = target;
+  if (Math.abs(target - p) < 1e-4) p = target;
+  const tr = state.trans, stack = state.motion === 'stack';
+  let phi = PHI_MAX * (.3 * p + .7 * p * p);            // degrees, accelerating
+  if (tr === 'spin') phi += 180 * sm(.3, .9, p) ** 1.7;  // spin out: the sky turns ever faster
+  const omega = dt > 0 ? (phi - phiPrev) / dt : 0; phiPrev = phi;
+  const tB = tr === 'burn' ? sm(.35, .9, p) : 0;
+  // trails grow by stacking copies 4° apart: close enough that even short streaks join into one line
+  let extT = stack ? Math.min(phi, 92) : Math.min(24, Math.abs(omega) * .22);
+  if (tr === 'burn') extT = Math.max(extT, 92 * sm(0, .75, tB));
+  ext += (extT - ext) * (1 - Math.exp(-dt * (stack || tr === 'burn' ? 30 : 7)));
+  if (starsT0) stars = reduce ? 1 : Math.min(1, (t - starsT0) / 1400);
+
+  // transition parameters
+  let uT = 0, fade = 0, ink = 0, fill = 1, clip = 0, off = 0, tilt = 0, gain = 1, sweep = 0, lit = 0, u = 0, shift = 0;
+  switch (tr) {
+    case 'dawn': uT = sm(.45, .92, p); lit = sm(.8, .95, uT); break;
+    case 'fade': fade = sm(.5, .86, p); ink = sm(.42, .86, p); break;
+    case 'burn': uT = tB; gain = 1 + .6 * tB; tilt = -18 * Math.PI / 180 * sm(.45, .85, p); lit = sm(.62, .82, tB); break;
+    case 'negative': { const s = sm(.36, .88, p), half = Math.PI + .2; sweep = s < .75 ? s / .75 * half : half + Math.min(1, (s - .75) / .15) * half; fade = sm(.74, .88, p); lit = sm(.75, .9, s); break; }
+    case 'lookdown': tilt = 62 * Math.PI / 180 * sm(.22, .85, p); ink = sm(.8, .95, p); break;
+    case 'unroll': { const s = sm(.28, .68, p), sh = sm(.55, .86, p), poleX = L.x0 + CAM.pole[0] * L.wImg;
+      u = .985 * (1 - (1 - s) ** 2); shift = sh * Math.max(poleX, L.W - poleX) * 1.15 * L.dpr; ink = sm(.45, .9, p); fade = sm(.86, .96, p); break; }
+    case 'spin': fill = 1 - sm(.28, .38, p); clip = sm(.28, .38, p); off = .25 * L.H * sm(.3, .85, p); fade = sm(.76, .94, p); ink = sm(.45, .9, p); break;
+  }
+
+  // HUD
+  const hNow = tilt ? horizonAt(tilt) : L.hY;
+  nameEl.style.transform = tilt ? `translateY(${hNow - L.hY}px)` : '';
+  nameEl.style.opacity = tr === 'lookdown' ? sm(.1 * L.H, .4 * L.H, hNow) : 1 - sm(.03, .2, p);
+  roleEl.style.opacity = 1 - sm(.03, .2, p);
+  capEl.style.opacity = 1 - sm(.34, .52, p);
+  if (!reduce) leadEl.style.opacity = sm(.82, .95, p);
+  root.style.setProperty('--homeo', sm(.14, .28, p) + (target >= 1 ? 1 : 0));
+  root.style.setProperty('--lit', WHITE[tr] ? lit : 0);
+
+  if (gl) {
+    const r = L.dpr;
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(U.uRes, cv.width, cv.height);
+    gl.uniform4f(U.uRect0, L.x0 * r, L.y0 * r, L.wImg * r, L.hImg * r);
+    gl.uniform4f(U.uRect, L.x0 * r, (L.y0 - off) * r, L.wImg * r, L.hImg * r);   // off: a small scroll down the scene
+    gl.uniform2f(U.uPoleS, (L.x0 + CAM.pole[0] * L.wImg) * r, (L.y0 - off + CAM.pole[1] * L.hImg) * r);
+    gl.uniform1f(U.uPhi, phi * Math.PI / 180);
+    gl.uniform1f(U.uExt, ext * Math.PI / 180);
+    const spacing = tr === 'burn' || stack ? 4 : 2;
+    gl.uniform1i(U.uTaps, ext < .25 ? 1 : Math.min(24, Math.ceil(ext / spacing) + 1));
+    gl.uniform1f(U.uStars, stars);
+    gl.uniform1i(U.uMode, MODES[tr]);
+    gl.uniform1f(U.uT, uT); gl.uniform1f(U.uFade, fade); gl.uniform1f(U.uInk, ink);
+    gl.uniform1f(U.uFill, fill); gl.uniform1f(U.uTilt, tilt); gl.uniform1f(U.uGain, gain);
+    gl.uniform1f(U.uU, u); gl.uniform1f(U.uShift, shift);
+    gl.uniform1f(U.uSweep, sweep); gl.uniform1f(U.uClip, clip);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  } else {
+    stage.style.setProperty('--fbo', 1 - sm(.45, .85, p));
+    stage.style.background = 'var(--page)';
+  }
+  const restExt = stack ? Math.min(phi, 92) : tr === 'burn' ? extT : 0;
+  const moving = p !== target || Math.abs(ext - restExt) > .05 || (starsT0 && stars < 1);
+  if (moving) raf = requestAnimationFrame(frame);
+}
+
+
+/* ---- projects ---- */
+const RINGS = {uni: 'University', work: 'Work', home: 'Personal'};
+const SECTORS = [['software', 'Software and AI'], ['electronics', 'Electronics and control'], ['fab', 'Design and fabrication'], ['science', 'Optics and science']];
+const PROJ = [
+  {id: 'outreach', title: 'Business Development Agent', short: 'Business dev. agent', ring: 'work', sector: 'software', where: 'Work, Stroud International', img: 'img/outreach.jpg', feat: 1,
+   text: "Built AI research tools that automated the slowest segment of my company's business development process. An agentic pipeline on Google Cloud Platform uses web research tools such as the Tavily API for warm network mapping and lead generation, and a RAG interface helps generate outreach, replacing discovery work that was previously done manually.",
+   tools: ['Agentic AI', 'RAG', 'Python', 'Google Cloud Platform', 'Tavily API', 'Brightdata API'], tech: ['AI', 'Python', 'Cloud', 'REST API']},
+  {id: 'patchcore', title: 'Downtime Detection (PatchCore)', short: 'Downtime detection', ring: 'work', sector: 'software', where: 'Work, Stroud International', img: 'img/patchcore.jpg', feat: 1,
+   text: 'Built an unsupervised cloud training pipeline for a PatchCore anomaly-detection model that recognizes, highlights and categorizes downtime events on manufacturing lines. Because it needs no labelled data, improvement teams can target rare, low-frequency downtime events that are hard to catch by hand.',
+   tools: ['Computer vision', 'Anomaly detection', 'PatchCore', 'Python', 'Cloud ML pipelines'], tech: ['AI', 'Computer Vision', 'Python', 'Cloud']},
+  {id: 'travel', title: 'Travel & Expense Automation', short: 'Travel and expenses', ring: 'work', sector: 'software', where: 'Work, Stroud International', img: 'img/travel.jpg',
+   text: "A two-part system that takes the admin out of business travel. The first service watches each user's Gmail through Pub/Sub and uses Gemini with structured schemas to extract flight, hotel, train and car-rental confirmations. It matches updates to existing trips by vendor and confirmation code, so changes and cancellations flow straight through to their Google Calendar, and a Slack bot answers travel questions and sends weekly digests. Chargeable bookings are handed to the second app, which files them in Zoho Expense and uses Gemini Vision OCR to match scanned bank-statement transactions to each expense, recording the amount actually charged with the receipt attached.",
+   tools: ['Gemini API', 'OCR', 'Gmail and Calendar APIs', 'Cloud Run and Pub/Sub', 'Firestore', 'Zoho Expense API', 'Slack bot'], tech: ['AI', 'Python', 'Web Development', 'Cloud']},
+  {id: 'adcs', title: 'Satellite Attitude Controller', short: 'Attitude controller', ring: 'uni', sector: 'electronics', where: "University, Queen's Space Engineering Team", img: 'img/adcs.jpg', feat: 1,
+   text: "Five years on Queen's Space Engineering Team (QSET): first as a team member, then leading the five-engineer Attitude Determination and Control (ADCS) subteam, and finally as technical advisor. As lead, my subteam designed and built an ADCS payload that flew on a stratospheric balloon later that year. The work included firmware and a 3D-printed single-axis testbench for a 1U CubeSat reaction wheel, with PID control validated in MATLAB/Simulink simulations.",
+   tools: ['Python', 'C', 'MATLAB', 'Simulink', 'PID control', 'SolidWorks', 'Additive manufacturing', 'Hardware design'], tech: ['Embedded Systems', 'Control Systems', 'Hardware', 'Simulation', 'CAD']},
+  {id: 'geophoto', title: 'GeoPhoto Explorer', short: 'GeoPhoto Explorer', ring: 'home', sector: 'software', where: 'Personal project', img: 'img/geophoto.jpg', feat: 1,
+   text: "A web app that maps my travel photography. It reads GPS coordinates from each photo's EXIF data, syncs albums from Adobe Lightroom (OAuth with PKCE) and plots them on a Leaflet world map. Google Gemini, called through Firebase AI Logic, writes a short history fact for each location using Google Search data based on location and photo content tags.",
+   tools: ['React', 'Leaflet', 'Gemini API', 'Adobe Lightroom API', 'Firebase'], tech: ['AI', 'Web Development', 'Cloud'], link: 'https://decisive-mapper-306615.web.app/', linkLabel: 'Open GeoPhoto Explorer'},
+  {id: 'telescope', title: 'Radio Telescope Thesis', short: 'Radio telescope', ring: 'uni', sector: 'science', where: "University, undergraduate thesis", img: 'img/telescope.jpg',
+   text: 'Undergraduate thesis: designed a low-cost radio telescope to observe a solar eclipse through cloud cover. The design fits a 9-pixel receiver array into a 2 m Cassegrain dish, with enough dynamic range to pierce cloud cover and resolve each stage of the eclipse. Built simulations to compare how design choices affected dynamic range across use cases.',
+   tools: ['Radio astronomy', 'Optical design', 'MATLAB', 'Python', 'SolidWorks', 'Research'], tech: ['Optics', 'CAD', 'Simulation']},
+  {id: 'labs', title: 'Lab Organizer', short: 'Lab organizer', ring: 'work', sector: 'software', where: 'Work, VIAVI Solutions', img: 'img/labs.jpg',
+   text: "Built a cloud-based tool to organize and track customer and internal samples in VIAVI's optical telecom R&D lab. It passively scanned the lab network to keep each sample's location and last use up to date. Used by 10-20 engineers on the R&D team, it reclaimed about 5% of their engineering time.",
+   tools: ['Python', 'Flask', 'User-oriented design', 'Networked computing'], tech: ['Python', 'Web Development']},
+  {id: 'shields', title: 'COVID-19 Face Shields', short: 'Face shields', ring: 'home', sector: 'fab', where: 'Personal project', img: 'img/shields.jpg',
+   text: 'During early COVID-19 shortages, designed, 3D-printed and donated 200+ face shields to hospital staff in Port Perry and Burlington, all within a month.',
+   tools: ['SolidWorks', 'SketchUp', 'Additive manufacturing', 'User-oriented design'], tech: ['CAD', 'Fabrication']},
+  {id: 'espresso', title: 'IoT Espresso Machine', short: 'Espresso machine', ring: 'home', sector: 'electronics', where: 'Personal project', img: 'img/espresso.jpg',
+   text: 'Built a real-time sensor system into an espresso machine: a Raspberry Pi reads boiler pressure, group-head and boiler temperature, and group-head flow through two ADS1115 ADCs, with acquisition and smoothing on separate threads. A Python (Flask) web app plots the live data against brew profiles, such as a light-roast pressure ramp, for precise brew control. A later version moved the sensors onto ESP8266 boards that stream readings to the Pi.',
+   tools: ['IoT', 'Raspberry Pi', 'ESP8266', 'Python', 'Flask', 'Sensors', 'Data analysis'], tech: ['IoT', 'Python', 'Web Development', 'Hardware']},
+  {id: 'wall', title: 'Adjustable Climbing Wall', short: 'Climbing wall', ring: 'home', sector: 'fab', where: 'Personal project', img: 'img/wall.jpg',
+   text: 'Designed and built a 300 sq ft climbing wall with an adjustable angle. Modelled the structure in SolidWorks, then designed and 3D-printed about 100 custom holds over roughly three months.',
+   tools: ['SolidWorks', '3D printing', 'Additive manufacturing'], tech: ['Fabrication', 'CAD']},
+  {id: 'printer', title: 'Networked 3D Printer Controller', short: '3D printer controller', ring: 'home', sector: 'electronics', where: 'Personal project', img: 'img/printer.jpg',
+   text: 'Turned a Raspberry Pi running a customized OctoPrint server into a networked controller for my 3D printer. It handles remote file upload, print job control and webcam monitoring, with temperature and humidity sensors to keep prints reliable.',
+   tools: ['Raspberry Pi', 'OctoPrint', 'Python', 'IoT', 'Sensors', 'Additive manufacturing'], tech: ['IoT', 'Hardware', 'Python']},
+  {id: 'mqtt', title: 'MQTT Synchronous Lights', short: 'MQTT lights', ring: 'home', sector: 'electronics', where: 'Personal project', img: 'img/mqtt.jpg',
+   text: 'Built an MQTT publish/subscribe system on HiveMQ that keeps two sets of lights on separate ESP8266 boards in sync within a few seconds. Each set is controlled by my own RLC circuit acting as a capacitive sensor.',
+   tools: ['ESP8266', 'MQTT', 'HiveMQ', 'C', 'Sensors', 'Networked computing'], tech: ['IoT', 'Embedded Systems', 'Hardware']},
+  {id: 'lens', title: 'Camera Repair & Lens Adapters', short: 'Lens adapters', ring: 'home', sector: 'science', where: 'Personal project', img: 'img/lens.jpg',
+   text: 'Reverse-engineered and repaired digital camera mechanisms, and designed 3D-printed adapters to mount Nikon, Canon and Sony film lenses on a Sony E-mount body. Most of my photography is shot this way; see examples on my travel photo site.',
+   tools: ['SolidWorks', 'Optics', 'Hardware diagnosis', 'Reclamation', 'Additive manufacturing'], tech: ['CAD', 'Optics', 'Hardware', 'Fabrication'], link: 'https://decisive-mapper-306615.web.app/', linkLabel: 'See the photos'},
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const byId = id => PROJ.find(x => x.id === id);
+const related = p => PROJ.filter(q => q !== p && q.tech.some(t => p.tech.includes(t)));
+const pview = $('pview');
+let pSel = 'outreach';
+
+function card(p, withImg = true) {
+  return (withImg ? `<figure><img src="${p.img}" alt="${esc(p.title)}"></figure>` : '') +
+    `<h3>${esc(p.title)}</h3><p class="where">${esc(p.where)}</p><p>${esc(p.text)}</p>` +
+    `<p class="tools">${esc(p.tools.join(', '))}</p>` +
+    (p.link ? `<a href="${p.link}">${esc(p.linkLabel)}</a>` : '');
+}
+
+/* view 1: star chart. Projects sit on the inner rings (university, work, personal from the centre),
+   grouped by discipline; every skill tag sits on the outer ring. Lines join projects to their tags. */
+const RAD = {uni: 140, work: 228, home: 316}, RT = 410;
+const TAGNAME = {'AI': 'AI', 'Computer Vision': 'Computer vision', 'Cloud': 'Cloud', 'REST API': 'REST APIs', 'Python': 'Python', 'Web Development': 'Web development',
+  'IoT': 'IoT', 'Embedded Systems': 'Embedded systems', 'Control Systems': 'Control systems', 'Hardware': 'Hardware', 'Simulation': 'Simulation', 'CAD': 'CAD', 'Fabrication': 'Fabrication', 'Optics': 'Optics'};
+const TAGS = Object.keys(TAGNAME);
+const users = t => PROJ.filter(p => p.tech.includes(t));
+function chartLayout() {
+  const order = SECTORS.flatMap(([s]) => PROJ.filter(p => p.sector === s).sort((a, b) => RAD[a.ring] - RAD[b.ring]));
+  const step = 2 * Math.PI / order.length, pos = {}, ang = {}, secs = [];
+  const P = (a, r) => ({x: 500 + r * Math.sin(a), y: 500 - r * Math.cos(a)});
+  let i = 0;
+  for (const [s] of SECTORS) {
+    const n = order.filter(p => p.sector === s).length;
+    secs.push(i * step);
+    for (let k = 0; k < n; k++, i++) { const a = (i + .5) * step; ang[order[i].id] = a; pos[order[i].id] = P(a, RAD[order[i].ring]); }
+  }
+  // each tag goes round the outer ring as close as it can get to the projects that use it
+  const want = TAGS.map(t => { let x = 0, y = 0; users(t).forEach(p => { x += Math.sin(ang[p.id]); y += Math.cos(ang[p.id]); }); return [t, Math.atan2(x, y)]; })
+    .sort((a, b) => a[1] - b[1]);
+  const ts = 2 * Math.PI / TAGS.length;
+  let ox = 0, oy = 0; want.forEach(([, a], k) => { ox += Math.sin(a - k * ts); oy += Math.cos(a - k * ts); });
+  const off = Math.atan2(ox, oy), tpos = {};
+  want.forEach(([t], k) => {
+    const a = off + k * ts, sx = Math.sin(a), cy = Math.cos(a);
+    tpos[t] = {...P(a, RT), a, lab: P(a, RT + 16), side: sx > .35 ? 'r' : sx < -.35 ? 'l' : cy > 0 ? 't' : 'b'};
+  });
+  return {pos, tpos, secs};
+}
+function renderChart() {
+  const {pos, tpos, secs} = chartLayout();
+  const dash = ['46 9 18 7 70 12 26 8', '64 10 22 9 38 7 90 12', '30 8 80 11 44 9 20 7'];
+  const rings = Object.values(RAD).map((r, i) => `<circle class="ring" cx="500" cy="500" r="${r}" stroke-dasharray="${dash[i]}"/>`).join('') +
+    `<circle class="ring outer" cx="500" cy="500" r="${RT}"/>`;
+  const spokes = secs.map(a => { const sx = Math.sin(a), cy = Math.cos(a);
+    return `<line class="spoke" x1="${500 + 100 * sx}" y1="${500 - 100 * cy}" x2="${500 + 360 * sx}" y2="${500 - 360 * cy}"/>`; }).join('');
+  const ticks = TAGS.map((t, i) => { const {a} = tpos[t], sx = Math.sin(a), cy = Math.cos(a);
+    return `<line class="tick" id="tick${i}" x1="${500 + (RT - 9) * sx}" y1="${500 - (RT - 9) * cy}" x2="${500 + (RT + 9) * sx}" y2="${500 - (RT + 9) * cy}"/>`; }).join('');
+  pview.innerHTML = `<div class="chartwrap"><div class="chartcol"><div class="chart" id="chart">
+    <svg viewBox="0 0 1000 1000" aria-hidden="true">${rings}${spokes}<path class="pole" d="M494 500h12M500 494v12"/><g id="links"></g>${ticks}<line class="hand" id="hand" x1="500" y1="500" x2="500" y2="${500 - RT - 26}" opacity="0"/></svg>
+    ${PROJ.map(p => `<button type="button" class="star b sym-${p.sector}${p.feat ? ' feat' : ''}" data-id="${p.id}" aria-label="${esc(p.title)}" aria-pressed="false" style="left:${pos[p.id].x / 10}%;top:${pos[p.id].y / 10}%"><span class="dot"></span><span class="lbl">${esc(p.short)}</span></button>`).join('')}
+    ${TAGS.map(t => `<button type="button" class="tag ${tpos[t].side}" data-tag="${esc(t)}" aria-pressed="false" style="left:${tpos[t].lab.x / 10}%;top:${tpos[t].lab.y / 10}%">${esc(TAGNAME[t])}</button>`).join('')}
+    </div>
+    <ul class="chartlist">${PROJ.map(p => `<li><button type="button" data-id="${p.id}" aria-pressed="false">${esc(p.short)}</button></li>`).join('')}</ul>
+    <p class="taglist">${TAGS.map(t => `<button type="button" data-tag="${esc(t)}" aria-pressed="false">${esc(TAGNAME[t])}</button>`).join('')}</p></div>
+    <article class="pcard" id="pcard" aria-live="polite"></article></div>`;
+  const chart = $('chart');
+  const mark = (ids, tags) => {
+    pview.querySelectorAll('.star').forEach(b => b.classList.toggle('rel', ids.includes(b.dataset.id)));
+    pview.querySelectorAll('.tag').forEach(b => b.classList.toggle('on', tags.includes(b.dataset.tag)));
+    TAGS.forEach((t, i) => $('tick' + i).classList.toggle('on', tags.includes(t)));
+    chart.classList.add('sel');
+  };
+  const press = (id, tag) => pview.querySelectorAll('[data-id],[data-tag]').forEach(b =>
+    b.setAttribute('aria-pressed', id ? b.dataset.id === id : b.dataset.tag === tag));
+  const line = (a, b) => `<line class="link" pathLength="1" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/>`;
+  const pick = id => {
+    pSel = id; const p = byId(id);
+    press(id); mark([id], p.tech);
+    $('links').innerHTML = p.tech.map(t => line(pos[id], tpos[t])).join('');
+    $('pcard').innerHTML = card(p) + `<p class="tools">Skills: ${p.tech.map(t => esc(TAGNAME[t])).join(', ')}</p>`;
+  };
+  const pickTag = t => {
+    const us = users(t);
+    press(null, t); mark(us.map(p => p.id), [t]);
+    $('links').innerHTML = us.map(p => line(tpos[t], pos[p.id])).join('');
+    $('pcard').innerHTML = `<h3>${esc(TAGNAME[t])}</h3><p class="where">Used in ${us.length} project${us.length > 1 ? 's' : ''}</p>` +
+      `<ul class="uses">${us.map(p => `<li><button type="button" data-go="${p.id}">${esc(p.title)}</button><span>${esc(p.where)}</span></li>`).join('')}</ul>`;
+    $('pcard').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { chartTouched = true; pick(b.dataset.go); }));
+  };
+  pview.querySelectorAll('[data-id]').forEach(b => b.addEventListener('click', () => { chartTouched = true; pick(b.dataset.id); }));
+  pview.querySelectorAll('[data-tag]').forEach(b => b.addEventListener('click', () => { chartTouched = true; pickTag(b.dataset.tag); }));
+  pick(pSel);
+  startChartDraw(chart, pos, tpos);
+  const place = () => placeLabels(chart);
+  requestAnimationFrame(place); new ResizeObserver(place).observe(chart);
+  document.fonts && document.fonts.ready.then(place);
+}
+/* put each project label below, above, right or left of its mark: whichever overlaps nothing and stays inside the skills ring */
+function placeLabels(chart) {
+  const box = chart.getBoundingClientRect(), cx = box.left + box.width / 2, cy = box.top + box.height / 2, lim = (RT - 14) / 1000 * box.width;
+  const area = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  const stars = [...chart.querySelectorAll('.star')];
+  if (!stars.length || stars[0].querySelector('.lbl').getBoundingClientRect().width < 2) return;   // labels hidden (phones)
+  chart.classList.add('measure');
+  const dots = stars.map(st => { const r = st.querySelector('.dot').getBoundingClientRect(); return {own: st, r: {left: r.left - 3, right: r.right + 3, top: r.top - 3, bottom: r.bottom + 3}}; });
+  const placed = [...chart.querySelectorAll('.tag')].map(t => ({r: t.getBoundingClientRect()}));
+  stars.sort((a, b) => b.classList.contains('feat') - a.classList.contains('feat'));
+  for (const st of stars) {
+    const lbl = st.querySelector('.lbl'); let best = 'b', cost0 = Infinity;
+    for (const side of ['b', 't', 'r', 'l']) {
+      st.classList.remove('b', 't', 'r', 'l'); st.classList.add(side);
+      const r = lbl.getBoundingClientRect();
+      let cost = 0;
+      for (const o of placed.concat(dots)) if (o.own !== st) cost += area(r, o.r);
+      const far = Math.max(...[[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].map(([x, y]) => Math.hypot(x - cx, y - cy)));
+      if (far > lim) cost += (far - lim) * 60;
+      if (cost < cost0) { cost0 = cost; best = side; if (!cost) break; }
+    }
+    st.classList.remove('b', 't', 'r', 'l'); st.classList.add(best);
+    placed.push({r: lbl.getBoundingClientRect()});
+  }
+  chart.classList.remove('measure');
+}
+
+/* draw-in for the star chart: plays once the chart is mostly on screen, then it stays drawn and becomes clickable */
+let chartDone = reduce, chartAnim = null, chartTouched = false;
+function startChartDraw(chart, pos, tpos) {
+  chartAnim = null;
+  if (chartDone) return;
+  const TAU = 2 * Math.PI, norm = a => ((a % TAU) + TAU) % TAU / TAU;
+  const angOf = (x, y) => norm(Math.atan2(x - 500, 500 - y));
+  const stars = [...chart.querySelectorAll('.star')].map(b => ({b, f: angOf(pos[b.dataset.id].x, pos[b.dataset.id].y)}));
+  const tags = [...chart.querySelectorAll('.tag')].map(b => ({b, f: norm(tpos[b.dataset.tag].a)}));
+  const hand = $('hand'), card = $('pcard'), lists = [...pview.querySelectorAll('.chartlist,.taglist')];
+  const locked = [chart, card, ...lists];
+  chart.classList.add('drawing'); locked.forEach(el => { el.inert = true; });
+  lists.forEach(el => el.classList.add('drawing-wait'));
+  const DUR = 3400;                      // ms, once it starts
+  // the hand moves like a pendulum: slow over the top, quickest through the bottom
+  const SW = (() => {
+    const N = 480, th = [], tt = [0];
+    for (let i = 0; i <= N; i++) th.push(-12 + 384 * i / N);
+    const v = d => 1 + 5 * (1 - Math.cos(d * Math.PI / 180)) / 2;
+    for (let i = 1; i <= N; i++) tt.push(tt[i - 1] + (th[i] - th[i - 1]) * 2 / (v(th[i]) + v(th[i - 1])));
+    const T = tt[N];
+    return u => { const x = u * T; let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tt[m] <= x) lo = m; else hi = m; }
+      return th[lo] + (th[hi] - th[lo]) * (x - tt[lo]) / ((tt[hi] - tt[lo]) || 1); };
+  })();
+  let t0 = 0, raf3 = 0;
+  const cl = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t);
+  const inView = () => {                  // starts once most of the chart is on screen
+    const r = chart.getBoundingClientRect(), vh = innerHeight;
+    return r.top < vh - Math.min(r.height, vh) * .7 && r.bottom > vh * .25;
+  };
+  const finish = () => {
+    chartDone = true; chartAnim = null;
+    chart.classList.remove('drawing'); locked.forEach(el => { el.inert = false; });
+    lists.forEach(el => el.classList.remove('drawing-wait'));
+    [...stars, ...tags].forEach(({b}) => { b.style.removeProperty('--in'); b.style.removeProperty('--lb'); });
+    chart.style.removeProperty('--sw'); chart.style.removeProperty('--lk');
+    card.style.opacity = ''; hand.remove();
+  };
+  const apply = p => {
+    const sw = SW(cl(p / .6)), f = Math.max(0, sw) / 360;
+    chart.style.setProperty('--sw', sw.toFixed(1));
+    hand.setAttribute('transform', `rotate(${Math.max(0, sw).toFixed(1)} 500 500)`);
+    hand.setAttribute('opacity', (sw > 0 ? 1 - sm(.58, .66, p) : 0).toFixed(3));
+    // marks appear as the hand passes; every word waits until the circle is closed, then fades in round the dial
+    for (const {b, f: a} of stars) { b.style.setProperty('--in', ease(cl((f - a) / .05)).toFixed(3)); b.style.setProperty('--lb', cl((p - .62 - a * .1) / .08).toFixed(3)); }
+    for (const {b, f: a} of tags) b.style.setProperty('--in', cl((p - .62 - a * .1) / .08).toFixed(3));
+    chart.style.setProperty('--lk', sm(.74, .92, p).toFixed(3));
+    card.style.opacity = sm(.8, .98, p).toFixed(3);
+    if (p >= 1) finish();
+  };
+  const tick = now => {
+    raf3 = 0; if (!chartAnim) return;
+    if (!chart.isConnected) { chartAnim = null; return; }
+    apply(Math.min(1, (now - t0) / DUR));
+    if (chartAnim) raf3 = requestAnimationFrame(tick);
+  };
+  apply(0);
+  chartAnim = {update() { if (t0 || !inView()) return; t0 = performance.now(); raf3 = requestAnimationFrame(tick); }};
+  chartAnim.update();
+}
+/* If it finished somewhere nobody saw it (the page loaded already scrolled there, or the frame was briefly very tall),
+   draw it again the next time it comes up from below, as long as nobody has used it yet. */
+function rearmChart() {
+  if (!chartDone || chartTouched || reduce || state.proj !== 'chart') return;
+  const c = $('chart');
+  if (c && c.getBoundingClientRect().top > innerHeight + 8) { chartDone = false; renderChart(); }
+}
+const chartScroll = () => { if (chartAnim) chartAnim.update(); else rearmChart(); };
+addEventListener('scroll', chartScroll, {passive: true});
+addEventListener('resize', chartScroll);
+
+/* view 2: contact sheet. Keepers circled in grease pencil; the loupe magnifies the chosen frame. */
+function pencil(seed) {
+  let s = seed * 9301 + 49297; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const pts = [], turns = 2 * Math.PI + .5 + rnd() * .4, a0 = rnd() * 6.28;
+  for (let t = 0; t <= turns; t += .2) {
+    const w = 1 + .025 * Math.sin(3 * t + seed) + .015 * (rnd() - .5) + t * .004;
+    pts.push([(50 + 49 * w * Math.cos(t + a0)).toFixed(1), (50 + 47 * w * Math.sin(t + a0)).toFixed(1)]);
+  }
+  return 'M' + pts.map(p => p.join(' ')).join('L');
+}
+function renderSheet() {
+  pview.innerHTML = `<div class="sheet"><ol class="frames">${PROJ.map((p, i) => `<li><button type="button" class="frame" data-id="${p.id}" aria-pressed="false" aria-label="${esc(p.title)}"><img src="${p.img}" alt="">${p.feat ? `<svg class="circled" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${pencil(i + 3)}" vector-effect="non-scaling-stroke"/></svg>` : ''}</button><span class="num" aria-hidden="true">${i + 1}&nbsp;&nbsp;${i + 1}A</span></li>`).join('')}</ol></div>
+    <p class="sheetnote">Circled frames are the ones I'd show first. Pick any frame to look closer.</p>
+    <div class="loupebox"><div class="loupe" id="loupe" role="img"></div><article class="pcard" id="pcard" aria-live="polite"></article></div>`;
+  const frames = pview.querySelector('.frames');
+  const fillStrip = () => {
+    frames.querySelectorAll('.blank').forEach(x => x.remove());
+    const cols = getComputedStyle(frames).gridTemplateColumns.split(' ').length, left = (cols - PROJ.length % cols) % cols;
+    for (let k = 0; k < left; k++) frames.insertAdjacentHTML('beforeend', `<li class="blank" aria-hidden="true"><span class="frame"></span><span class="num">${PROJ.length + k + 1}&nbsp;&nbsp;${PROJ.length + k + 1}A</span></li>`);
+  };
+  fillStrip(); new ResizeObserver(fillStrip).observe(frames);
+  const loupe = $('loupe');
+  const pick = id => {
+    pSel = id; const p = byId(id);
+    pview.querySelectorAll('.frame').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+    loupe.style.backgroundImage = `url("${p.img}")`; loupe.style.backgroundPosition = '50% 50%';
+    loupe.setAttribute('aria-label', p.title);
+    $('pcard').innerHTML = card(p, false);
+  };
+  loupe.addEventListener('pointermove', e => {
+    const r = loupe.getBoundingClientRect();
+    loupe.style.backgroundPosition = `${((e.clientX - r.left) / r.width * 100).toFixed(1)}% ${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`;
+  });
+  loupe.addEventListener('pointerleave', () => loupe.style.backgroundPosition = '50% 50%');
+  pview.querySelectorAll('.frame').forEach(b => b.addEventListener('click', () => pick(b.dataset.id)));
+  pick(pSel);
+}
+
+/* view 3: index. Hovering a title opens its picture in a circular aperture; choosing it opens the details. */
+const ap = Object.assign(document.createElement('div'), {className: 'aperture'});
+ap.setAttribute('aria-hidden', 'true'); document.body.append(ap);
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+function renderIndex() {
+  pview.innerHTML = `<ol class="index">${PROJ.map(p => `<li><button type="button" class="row" data-id="${p.id}" aria-expanded="false" aria-controls="m-${p.id}"><span class="t">${esc(p.title)}</span><span class="m">${esc(p.where)}</span></button>
+    <div class="more" id="m-${p.id}" hidden><img class="circ" src="${p.img}" alt="${esc(p.title)}"><div><p>${esc(p.text)}</p><p class="tools">${esc(p.tools.join(', '))}</p>${p.link ? `<a href="${p.link}">${esc(p.linkLabel)}</a>` : ''}</div></div></li>`).join('')}</ol>`;
+  const rows = pview.querySelectorAll('.row');
+  rows.forEach(b => {
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      rows.forEach(x => { x.setAttribute('aria-expanded', 'false'); $('m-' + x.dataset.id).hidden = true; });
+      if (open) { b.setAttribute('aria-expanded', 'true'); $('m-' + b.dataset.id).hidden = false; pSel = b.dataset.id; ap.classList.remove('on'); }
+    });
+    if (fine) b.addEventListener('pointerenter', () => {
+      if (b.getAttribute('aria-expanded') === 'true') return;
+      ap.style.backgroundImage = `url("${byId(b.dataset.id).img}")`; ap.classList.add('on');
+    });
+  });
+  const list = pview.querySelector('.index');
+  if (fine) {
+    list.addEventListener('pointermove', e => { ap.style.transform = `translate(${e.clientX + 28}px, ${e.clientY - 110}px)`; });
+    list.addEventListener('pointerleave', () => ap.classList.remove('on'));
+  }
+}
+function renderProjects() {
+  ap.classList.remove('on');
+  ({chart: renderChart, sheet: renderSheet, index: renderIndex})[state.proj]();
+}
+
+/* ---- line drawings that become photographs (About and Experience) ---- */
+function lineToPhoto(o) {
+  const g = $(o.geo), ln = $(o.ln), rv = $(o.rv), all = $(o.all), cap = $(o.cap), fadeG = $(o.fade), bl = o.bleed ? $(o.bleed) : null;
+  let len = 0, tp = 0, cp = -1, raf2 = 0;
+  const apply = p => {
+    const d = sm(0, .62, p), off = (len * (1 - d)).toFixed(1);
+    ln.style.strokeDashoffset = off; rv.style.strokeDashoffset = off;
+    rv.setAttribute('stroke-width', ((o.brush || 160) * sm(.58, .88, p)).toFixed(1));
+    all.setAttribute('opacity', sm(.8, .96, p).toFixed(3));
+    ln.style.opacity = (1 - sm(.86, .99, p)).toFixed(3);
+    cap.style.opacity = sm(.93, 1, p).toFixed(3);
+    if (bl) bl.style.setProperty('--bo', sm(.74, .96, p).toFixed(3));
+  };
+  const tick = () => { raf2 = 0; cp += (tp - cp) * .16; if (Math.abs(tp - cp) < .001) cp = tp; apply(cp); if (cp !== tp) raf2 = requestAnimationFrame(tick); };
+  const update = () => { if (!len) return; tp = reduce ? 1 : o.target(); if (cp < 0) { cp = tp; apply(cp); } else if (!raf2) raf2 = requestAnimationFrame(tick); };
+  const orient = () => { const narrow = innerWidth <= 760;   // phones: fade into the page below instead of sideways
+    const [x1, x2] = narrow ? [0, 0] : o.side === 'right' ? [1, 0] : [0, 1];
+    fadeG.setAttribute('x1', x1); fadeG.setAttribute('x2', x2); fadeG.setAttribute('y2', narrow ? 1 : 0); };
+  orient();
+  fetch(o.src).then(r => r.text()).then(d => {
+    g.setAttribute('d', d.trim()); len = g.getTotalLength();
+    ln.style.strokeDasharray = rv.style.strokeDasharray = len.toFixed(1);
+    update();
+  });
+  addEventListener('scroll', update, {passive: true});
+  addEventListener('resize', () => { orient(); update(); });
+}
+{
+  const cl = x => Math.min(1, Math.max(0, x));
+  const onPhone = el => { const r = el.getBoundingClientRect(), vh = innerHeight; return cl((vh * .92 - r.top) / (vh * .82)); };
+  // About: the section pins, draws while it holds still, then pauses with the photo resolved
+  const about = $('about'), sk = $('sketch');
+  lineToPhoto({geo: 'geo', ln: 'lnUse', rv: 'rvUse', all: 'rvAll', cap: 'skcap', fade: 'fadeG', bleed: 'bleed', side: 'left', src: 'img/canoe-line.txt',
+    target: () => { if (innerWidth <= 760) return onPhone(sk);
+      const vh = innerHeight, r = about.getBoundingClientRect(), run = about.offsetHeight - vh, hold = vh * .75;
+      return cl((vh * .3 - r.top) / (run - hold + vh * .3)); }});
+  // Experience: the photo sticks on the right while the text scrolls past; resolves about halfway, then holds
+  const exp = $('expA'), ps = $('psketch');
+  lineToPhoto({geo: 'pgeo', ln: 'plnUse', rv: 'prvUse', all: 'prvAll', cap: 'pcap', fade: 'pfadeG', side: 'right', src: 'img/plane-line.txt',
+    target: () => { if (innerWidth <= 760) return onPhone(ps);
+      // draws as the Stroud entry comes into view, resolved soon after the photo settles in place
+      const vh = innerHeight, r = exp.getBoundingClientRect(), range = Math.max(0, exp.querySelector('.exptext').offsetHeight - ps.offsetHeight);
+      return cl((vh * .85 - r.top) / (vh * .85 + range * .4)); }});
+  // the photo never runs past the end of the Stroud entry
+  const fitPlane = () => { const j = exp.querySelector('.jobs').getBoundingClientRect().bottom - exp.getBoundingClientRect().top;
+    ps.style.maxHeight = innerWidth > 760 ? Math.floor(j) + 'px' : ''; };
+  fitPlane(); new ResizeObserver(fitPlane).observe(exp.querySelector('.exptext'));
+  // VIAVI: the band pins with the forest on the left, draws, then pauses with the photo resolved
+  const expB = $('expB'), fs = $('fsketch');
+  lineToPhoto({geo: 'fgeo', ln: 'flnUse', rv: 'frvUse', all: 'frvAll', cap: 'fcap', fade: 'ffadeG', side: 'left', brush: 230, src: 'img/forest-line.txt',
+    target: () => { if (innerWidth <= 760) return onPhone(fs);
+      const vh = innerHeight, r = expB.getBoundingClientRect(), run = expB.offsetHeight - vh, hold = vh * .75;
+      return cl((vh * .3 - r.top) / (run - hold + vh * .3)); }});
+}
+
+/* ---- start ---- */
+renderProjects();
+if (/snap/.test(location.search)) window.__snap = 1;
+let okGL = false;
+try { okGL = initGL(); } catch (err) { console.warn(err); gl = null; }
+if (!okGL) { gl = null; fallback(); }
+if (reduce) {                       // no pinning, no motion: the lead joins the intro
+  leadEl.style.cssText = 'position:static;opacity:1;margin:0 0 .8em;color:var(--text)';
+  $('aboutMain').prepend(leadEl);
+}
+layout(); readScroll(); p = target; kick();
+addEventListener('scroll', () => { readScroll(); kick(); }, {passive: true});
+new ResizeObserver(() => { layout(); readScroll(); kick(); }).observe(stage);
+document.fonts && document.fonts.ready.then(() => { layout(); kick(); });
+}
+</script>
+</body>
 </html>

@@ -2,7 +2,7 @@
 
 Personal portfolio site, live at **https://cal-graham.github.io/cal-graham/**.
 
-Built with React 19, TypeScript, Vite and Tailwind CSS v4.
+The site is a single page, [`index.html`](index.html): HTML, CSS and plain JavaScript (WebGL for the star-trail hero), built and served with Vite. Its photos and line drawings live in [`public/`](public/) and [`public/img/`](public/img/). The earlier React version's source (`App.tsx`, `components/`, `constants.ts`) is still in the repo but is no longer used by the build.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Then open http://localhost:3000/cal-graham/.
 
 ## Editing content
 
-Almost all site content lives in [`constants.ts`](constants.ts): the about text, experience, education, volunteering, skills and projects. Project images go in [`public/`](public/) and are referenced as `./filename.jpg`.
+All text lives in [`index.html`](index.html). The project list for the star chart is the `PROJ` array in its script, and project images go in [`public/img/`](public/img/).
 
 ## Deploying
 

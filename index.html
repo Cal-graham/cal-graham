@@ -128,6 +128,24 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
   .sketch-r .pincap{left:var(--gut);right:auto}
   .exptext{padding:clamp(24px,4vw,40px) var(--gut) clamp(40px,6vw,64px)}
 }
+/* projects as cards: picture, title, where, a short description that opens in place */
+.pcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(36px,4vw,56px) clamp(24px,3vw,40px)}
+.pc{display:flex;flex-direction:column;min-width:0}
+.pc figure{margin:0 0 16px;aspect-ratio:16/10;overflow:hidden;background:color-mix(in srgb,var(--text) 5%,var(--page))}
+.pc figure img{display:block;width:100%;height:100%;object-fit:cover}
+.pc figure.whole img{object-fit:contain;padding:6%}
+.pc h3{margin:0;font-weight:500;font-size:21px;line-height:1.25;text-wrap:balance}
+.pc .where{margin:.2em 0 .6em;color:var(--mute);font-size:15px}
+.pc .desc{margin:0;font-size:16.5px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.pc.open .desc{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+.pc .tools{margin:.7em 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.pc .acts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:.6em;font-size:15.5px}
+.pc .more{padding:6px 0;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.pc .more:hover{text-decoration-color:currentColor}
+.pc .more[hidden]{display:none}
+.pc .acts a{display:inline-block;padding:6px 0}
+/* phones: no photo drawings, the text stands on its own */
+@media (max-width:760px){.sketch{display:none!important}.aboutband{padding-top:clamp(24px,6vw,40px)}#expA>.exptext{padding-top:clamp(24px,6vw,40px)}}
 /* projects: shared */
 #projects .grid{margin-bottom:clamp(20px,3vw,36px)}
 .pview{max-width:1180px}
@@ -276,7 +294,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
       <h1 class="name" id="name">Calum Graham<span class="bl" aria-hidden="true"></span></h1>
       <p class="role" id="role">Engineer and Consultant</p>
       <p class="caption" id="caption"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s6.5-5.8 6.5-11.2a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11.2 6.5 11.2z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.3" r="2.4" fill="currentColor"/></svg>Star trails, looking north from Prince Edward Island</p>
-      <p class="lead" id="lead">I'm a consultant with a passion for exploring how new technologies can solve problems.</p>
+      <p class="lead" id="lead">I'm a consultant with a passion for exploring how new technologies solve problems.</p>
     </div>
   </div>
 </div>
@@ -456,7 +474,7 @@ const E2 = cross(P, E1);              // (E1,E2,P) right-handed: +h is clockwise
 
 const MODES = {dawn: 0, fade: 1, burn: 2, negative: 3, lookdown: 4, unroll: 5, spin: 6};
 const WHITE = {dawn: 1, burn: 1, negative: 1};
-let state = {trans: 'burn', motion: 'stack', proj: 'chart'};   // the chosen versions: burn out, stacking trails, star chart
+let state = {trans: 'burn', motion: 'stack', proj: 'cards'};   // the chosen versions: burn out, stacking trails, project cards
 let target = 0, p = 0, phiPrev = 0, ext = 0, stars = 0, starsT0 = 0, lastT = 0, raf = 0;
 let L = {};                           // layout
 let gl = null, prog = null, U = {}, ready = false;
@@ -833,6 +851,7 @@ const PROJ = [
    text: 'Reverse-engineered and repaired digital camera mechanisms, and designed 3D-printed adapters to mount Nikon, Canon and Sony film lenses on a Sony E-mount body. Most of my photography is shot this way; see examples on my travel photo site.',
    tools: ['SolidWorks', 'Optics', 'Hardware diagnosis', 'Reclamation', 'Additive manufacturing'], tech: ['CAD', 'Optics', 'Hardware', 'Fabrication'], link: 'https://decisive-mapper-306615.web.app/', linkLabel: 'See the photos'},
 ];
+const WHOLE = new Set(['adcs', 'labs', 'shields', 'wall', 'lens', 'telescope']);   // renders and logos: shown whole
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const byId = id => PROJ.find(x => x.id === id);
 const related = p => PROJ.filter(q => q !== p && q.tech.some(t => p.tech.includes(t)));
@@ -1085,9 +1104,30 @@ function renderIndex() {
     list.addEventListener('pointerleave', () => ap.classList.remove('on'));
   }
 }
+/* view: cards */
+function renderCards() {
+  pview.innerHTML = `<ul class="pcards">${PROJ.map(p => `<li class="pc" id="pc-${p.id}">
+    <figure class="${WHOLE.has(p.id) ? 'whole' : ''}"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"></figure>
+    <h3>${esc(p.title)}</h3>
+    <p class="where">${esc(p.where)}</p>
+    <p class="desc" id="d-${p.id}">${esc(p.text)}</p>
+    <p class="tools">${esc(p.tools.join(', '))}</p>
+    <div class="acts"><button type="button" class="more" aria-expanded="false" aria-controls="d-${p.id}" hidden>Read more</button>${p.link ? `<a href="${p.link}">${esc(p.linkLabel)}</a>` : ''}</div>
+  </li>`).join('')}</ul>`;
+  const fit = () => pview.querySelectorAll('.pc').forEach(c => {          // only offer "Read more" where the text is cut off
+    if (c.classList.contains('open')) return;
+    const d = c.querySelector('.desc'); c.querySelector('.more').hidden = d.scrollHeight <= d.clientHeight + 2;
+  });
+  pview.querySelectorAll('.pc .more').forEach(b => b.addEventListener('click', () => {
+    const c = b.closest('.pc'), open = c.classList.toggle('open');
+    b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show less' : 'Read more';
+  }));
+  fit(); new ResizeObserver(fit).observe(pview);
+  document.fonts && document.fonts.ready.then(fit);
+}
 function renderProjects() {
   ap.classList.remove('on');
-  ({chart: renderChart, sheet: renderSheet, index: renderIndex})[state.proj]();
+  ({cards: renderCards, chart: renderChart, sheet: renderSheet, index: renderIndex})[state.proj]();
 }
 
 /* ---- line drawings that become photographs (About and Experience) ---- */
@@ -1109,6 +1149,7 @@ function lineToPhoto(o) {
     const [x1, x2] = narrow ? [0, 0] : o.side === 'right' ? [1, 0] : [0, 1];
     fadeG.setAttribute('x1', x1); fadeG.setAttribute('x2', x2); fadeG.setAttribute('y2', narrow ? 1 : 0); };
   orient();
+  if (innerWidth <= 760) return;                      // phones don't show the drawings
   fetch(o.src).then(r => r.text()).then(d => {
     g.setAttribute('d', d.trim()); len = g.getTotalLength();
     ln.style.strokeDasharray = rv.style.strokeDasharray = len.toFixed(1);
